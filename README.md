@@ -4,7 +4,7 @@ Predicción del precio de alquiler por m² de viviendas en Estados Unidos median
 
 [![Ver demo](https://img.shields.io/badge/Ver_demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://apartment-rent-predictor.streamlit.app/)
 
-<img src="img/app_apartment" alt="Aplicación: estimador de alquiler" width="500">
+<img src="img/app_apartment.png" alt="Aplicación: estimador de alquiler" width="500">
 
 ## Resultados en 30 segundos
 
