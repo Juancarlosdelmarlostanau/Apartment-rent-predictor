@@ -1,12 +1,25 @@
 # Apartment Rent Predictor
 
-Predicción del precio de alquiler por m2, de viviendas en Estados Unidos mediante Machine Learning.
-**🔗 Aplicación en línea:** [apartment-rent-predictor.streamlit.app](https://apartment-rent-predictor.streamlit.app)
+Predicción del precio de alquiler por m² de viviendas en Estados Unidos mediante machine learning, con un detector de oportunidades que identifica anuncios sobrevalorados o por debajo del mercado.
+
+[![Ver demo](https://img.shields.io/badge/Ver_demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://apartment-rent-predictor.streamlit.app/)
+
+![Aplicación: estimador de alquiler](img/app_estimador.png)
+
+## Resultados en 30 segundos
+
+- **Modelo final:** Random Forest con 57 variables, con un **R² de 0,79 y un error medio de 3,03 $/m²** (unos 227 $/mes en un piso de 75 m²).
+- **Del modelo base al final**, el error medio baja un **29 %**.
+- **Probado con 88.913 anuncios nuevos** que nunca había visto: el error medio solo sube un 9 %.
+- **La ubicación explica más del 60 % del precio.**
+- **Aplicación en Streamlit** que estima el alquiler y clasifica un anuncio como sobrevalorado, a precio de mercado u oportunidad.
+
+**Herramientas:** Python · pandas · scikit-learn · Streamlit
 
 ##  Objetivo
 
 - Desarrollar un modelo de Machine Learning capaz de estimar el precio de alquiler por m² de una vivienda a partir de sus características (superficie, dormitorios, servicios y ubicación)
-- integrarlo en una aplicación interactiva con un detector de oportunidades que identifica anuncios sobrevalorados o por debajo del mercado.
+- Integrarlo en una aplicación interactiva con un detector de oportunidades que identifica anuncios sobrevalorados o por debajo del mercado.
 
 
 ##  Datos
@@ -83,7 +96,6 @@ Con 88.913 anuncios que nunca ha visto, el error medio apenas aumenta (un 9%), l
 - **La correlación no lo cuenta todo:** `amenities_count`, descartada por su baja correlación, mejora los modelos ensemble, que aprovechan combinaciones de variables.
 - **Los modelos ensemble aportan la mayor mejora** (R² de 0,65 a 0,79). El ajuste de hiperparámetros añade una mejora pequeña: Random Forest es robusto y estaba cerca de su techo.
 - **`max_features` es el hiperparámetro clave:** limitar las variables que ve cada árbol (60%) mejora el modelo.
-- **Los modelos ensemble aportan la mayor mejora:** pasar de un árbol de decisión a Random Forest eleva el R² de 0,65 a 0,79, el mayor salto de todo el proyecto.
 - **El modelo ha alcanzado su techo con los datos disponibles:** Grid Search no mejora el resultado en el test (R² = 0,787 con los parámetros iniciales y con los ajustados), y Random Search, tras probar 200 combinaciones sobre más de 67.000 posibles, solo lo eleva a 0,794. Además, pasar de 30 a 200 combinaciones apenas aporta (+0,003). El rendimiento ya no depende de la configuración del modelo, sino de la información disponible: para mejorar de forma significativa harán falta más datos o nuevas variables.
 - **El precio depende del barrio, no solo de la ciudad:** en los datos nuevos, las grandes ciudades presentan el mejor R² pero no el menor error, porque sus precios varían mucho más entre barrios. Las variables actuales no capturan esa escala urbana.
 
@@ -159,7 +171,10 @@ Apartment-rent-predictor/
 - **Validación en la aplicación:** avisar al usuario cuando los datos introducidos no sean coherentes.
 - **Métodos espaciales:** aplicar técnicas propias del análisis urbano, como la econometría espacial o la regresión geográficamente ponderada (GWR), y evaluar el modelo con validación cruzada espacial para medir su rendimiento en mercados no vistos.
 
-##  Autor
+## Autor
 
-**Juan Carlos Del Mar Lostanau**
-Arquitecto (Perú) con estudios de máster en Planeamiento Urbano, especialidad en Estudios Urbanos. Estudiante de Data Analytics en Ironhack, con interés en la aplicación de datos y Machine Learning al sector inmobiliario y las ciudades inteligentes.
+**Juan Carlos Del Mar Lostanau** · Data Analyst
+
+Graduado en Arquitectura (Perú), con formación de máster en Planeamiento Urbano y Territorial (especialidad en Estudios Urbanos, Universidad Politécnica de Madrid) y Bootcamp de Data Analytics en Ironhack. Me interesa aplicar los datos y el machine learning al sector inmobiliario y las ciudades inteligentes.
+
+[LinkedIn](https://www.linkedin.com/in/juan-carlos-del-mar-lostanau/) · [GitHub](https://github.com/Juancarlosdelmarlostanau)
